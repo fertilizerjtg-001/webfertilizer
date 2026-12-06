@@ -179,7 +179,6 @@
         <div class="hero-art"><div><div class="leaf">🌱</div><strong>Tumbuh • Rawat • Panen</strong><span>Mulai pemesanan produk Pinoz di sini</span></div></div>
       </div>
     </section>
-
     <section class="section" id="produk">
       <div class="section-head">
         <div><div class="section-kicker">Katalog pilihan</div><h2>Produk Pinoz</h2></div>
@@ -269,13 +268,13 @@
 
     // Isi deskripsi berdasarkan label resmi produk. Jangan mencantumkan klaim/dosis yang belum diverifikasi.
     const PRODUCTS = [
-      {id:1,name:"PINOZ Nutrisi Kompleks",category:"Nutrisi tanaman",price:120000,description:"Produk nutrisi kompleks untuk kebutuhan perawatan tanaman. Lengkapi keterangan komposisi, manfaat, dosis, dan cara aplikasi berdasarkan label resmi.",image:"https://cdn.phototourl.com/anon/2026-11-14-1e0f454f-147f-4998-8c73-488dc507ffa0.png",icon:"🌿"},
-      {id:2,name:"PINOZ Booster Buah",category:"Perawatan tanaman",price:100000,description:"Produk dengan nama dagang Booster Buah. Tambahkan informasi fungsi, jenis tanaman sasaran, dosis, dan waktu aplikasi sesuai petunjuk resmi produk.",image:"https://cdn.phototourl.com/anon/2026-11-15-9a2b1c92-39ce-4fe3-b2ae-d0497811c73d.png",icon:"🌱"},
-      {id:3,name:"PINOZ ZPT (Bio Hormon)",category:"ZPT",price:85000,description:"Produk kategori zat pengatur tumbuh sesuai penamaan produk. Lengkapi kandungan bahan aktif, sasaran penggunaan, dosis, dan cara aplikasi dari label resmi.",image:"https://cdn.phototourl.com/anon/2026-11-15-76cf27c1-bebe-474d-bc74-19ca5bf6e99c.png",icon:"🌾"},
-      {id:4,name:"PINOZ Super Serum",category:"Perawatan tanaman",price:100000,description:"Produk PINOZ Super Serum. Masukkan uraian manfaat, kandungan, tanaman sasaran, dan petunjuk penggunaan yang tercantum pada kemasan resmi.",image:"https://cdn.phototourl.com/anon/2026-11-14-1e0f454f-147f-4998-8c73-488dc507ffa0.png",icon:"🍃"},
-      {id:5,name:"PINOZ Anti Virus",category:"Perlindungan tanaman",price:100000,description:"Produk dengan nama dagang Anti Virus. Pastikan keterangan fungsi, organisme sasaran, status/perizinan, dan cara penggunaan ditulis sesuai label resmi.",image:"https://cdn.phototourl.com/anon/2026-11-15-8091da48-32ef-4b4e-9285-5c5e1a51184b.png",icon:"🪴"},
-      {id:6,name:"PINOZ Suplemen Makro",category:"Nutrisi tanaman",price:150000,description:"Produk suplemen makro. Lengkapi daftar unsur/kandungan, manfaat, tanaman sasaran, dosis, dan cara aplikasi berdasarkan informasi resmi pada kemasan.",image:"https://cdn.phototourl.com/anon/2026-11-14-1e0f454f-147f-4998-8c73-488dc507ffa0.png",icon:"🌻"},
-      {id:7,name:"PINOZ Booster Tanah",category:"Perawatan tanah",price:110000,description:"Produk dengan nama dagang Booster Tanah. Tambahkan informasi komposisi, fungsi, dosis, dan metode aplikasi sesuai label resmi produk.",image:"https://cdn.phototourl.com/anon/2026-11-14-1e0f454f-147f-4998-8c73-488dc507ffa0.png",icon:"🌻"},
+      {id:1,name:"Kamar Type A",category:"Nutrisi tanaman",price:2850000,description:"Produk nutrisi kompleks untuk kebutuhan perawatan tanaman. Lengkapi keterangan komposisi, manfaat, dosis, dan cara aplikasi berdasarkan label resmi.",image:"https://cdn.phototourl.com/anon/2026-11-14-1e0f454f-147f-4998-8c73-488dc507ffa0.png",icon:"🌿"},
+      {id:2,name:"Kamar Type B",category:"Perawatan tanaman",price:2500000,description:"Produk dengan nama dagang Booster Buah. Tambahkan informasi fungsi, jenis tanaman sasaran, dosis, dan waktu aplikasi sesuai petunjuk resmi produk.",image:"https://cdn.phototourl.com/anon/2026-11-15-9a2b1c92-39ce-4fe3-b2ae-d0497811c73d.png",icon:"🌱"},
+      {id:3,name:"Kamar Type C",category:"ZPT",price:1800000,description:"Produk kategori zat pengatur tumbuh sesuai penamaan produk. Lengkapi kandungan bahan aktif, sasaran penggunaan, dosis, dan cara aplikasi dari label resmi.",image:"https://cdn.phototourl.com/anon/2026-11-15-76cf27c1-bebe-474d-bc74-19ca5bf6e99c.png",icon:"🌾"},
+      {id:4,name:"Jasa Kebersihan Kamar",category:"Perawatan tanaman",price:250000,description:"Produk PINOZ Super Serum. Masukkan uraian manfaat, kandungan, tanaman sasaran, dan petunjuk penggunaan yang tercantum pada kemasan resmi.",image:"https://cdn.phototourl.com/anon/2026-11-14-1e0f454f-147f-4998-8c73-488dc507ffa0.png",icon:"🍃"},
+      {id:5,name:"Jasa Cuci Gosok",category:"Perlindungan tanaman",price:250000,description:"Produk dengan nama dagang Anti Virus. Pastikan keterangan fungsi, organisme sasaran, status/perizinan, dan cara penggunaan ditulis sesuai label resmi.",image:"https://cdn.phototourl.com/anon/2026-11-15-8091da48-32ef-4b4e-9285-5c5e1a51184b.png",icon:"🪴"},
+      {id:6,name:"Air Galon",category:"Nutrisi tanaman",price:30000,description:"Produk suplemen makro. Lengkapi daftar unsur/kandungan, manfaat, tanaman sasaran, dosis, dan cara aplikasi berdasarkan informasi resmi pada kemasan.",image:"https://cdn.phototourl.com/anon/2026-11-14-1e0f454f-147f-4998-8c73-488dc507ffa0.png",icon:"🌻"},
+      {id:7,name:"Tea, Coffee, Snack (Free in January 2027)",category:"Perawatan tanah",price:0,description:"Produk dengan nama dagang Booster Tanah. Tambahkan informasi komposisi, fungsi, dosis, dan metode aplikasi sesuai label resmi produk.",image:"https://cdn.phototourl.com/anon/2026-11-14-1e0f454f-147f-4998-8c73-488dc507ffa0.png",icon:"🌻"},
       {id:8,name:"PINOZ Home Service",category:"Perawatan tanah",price:0,description:"Produk dengan nama dagang Booster Tanah. Tambahkan informasi komposisi, fungsi, dosis, dan metode aplikasi sesuai label resmi produk.",image:"https://cdn.phototourl.com/anon/2026-11-14-1e0f454f-147f-4998-8c73-488dc507ffa0.png",icon:"🌻"}
     ];
     
@@ -404,14 +403,14 @@
       const orderLines=cart.map(item=>`- ${item.name} x ${item.qty} | ${rupiah(item.price*item.qty)}`).join("\n");
 
       return [
-        "*PESANAN PINOZ STORE*","",
+        "*PESANAN KOS RUMAH OXYGEN*","",
         "*DATA CUSTOMER*",
         `Nama                   : ${value("customer-name")}`,
         `No. WhatsApp       : ${value("customer-phone")||"-"}`,
         `Alamat                  : ${value("street")}`,
-        `RT/RW                   : ${value("rt")}/${value("rw")}`,
-        `Kelurahan/Desa   : ${value("kelurahan")}`,
-        `Kecamatan          : ${value("kecamatan")}`,
+        `RT/RW                    : ${value("rt")}/${value("rw")}`,
+        `Kelurahan/Desa    : ${value("kelurahan")}`,
+        `Kecamatan           : ${value("kecamatan")}`,
         `Kabupaten/Kota   : ${value("kota")}`,
         `Kode Pos              : ${value("kodepos")}`,"",
         "*DETAIL PESANAN*",orderLines,"",
@@ -419,8 +418,15 @@
         `Diskon               : ${discountRate}%`,
         `Potongan Diskon: -${rupiah(discountAmount)}`,
         `*TOTAL BAYAR      : ${rupiah(payableTotal)}*`,
-        `Catatan: ${value("notes")||"-"}`,"",
-        "Mohon konfirmasi ketersediaan produk dan ongkos kirim. Terima kasih."
+        `Catatan          : ${value("notes")||"-"}`,"",
+        "Terima kasih 😊 Pembayaran Anda telah kami terima.
+
+Terima kasih telah mempercayakan tempat tinggal Anda kepada Kos Rumah Oxygen.
+
+Semoga selalu nyaman dan betah tinggal bersama kami.
+
+Salam hangat,
+Management Kos Rumah Oxygen 🌿."
       ].join("\n");
     }
 
