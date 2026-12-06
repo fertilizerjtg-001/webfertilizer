@@ -209,8 +209,8 @@
               <option value="5">Diskon 5%</option>
               <option value="7">Diskon 7%</option>
               <option value="10">Diskon 10%</option>
-             <option value="7">Diskon 25%</option>
-             <option value="7">Diskon 30%</option>
+             <option value="25">Diskon 25%</option>
+             <option value="30">Diskon 30%</option>
              
             </select>
             <div class="discount-hint">Diskon dihitung otomatis dari total pesanan.</div>
