@@ -209,6 +209,9 @@
               <option value="5">Diskon 5%</option>
               <option value="7">Diskon 7%</option>
               <option value="10">Diskon 10%</option>
+             <option value="7">Diskon 25%</option>
+             <option value="7">Diskon 30%</option>
+             
             </select>
             <div class="discount-hint">Diskon dihitung otomatis dari total pesanan.</div>
             <div class="discount-row"><span>Potongan diskon</span><strong id="discount-amount">−Rp0</strong></div>
