@@ -422,7 +422,7 @@
         `Potongan Diskon: -${rupiah(discountAmount)}`,
         `*TOTAL BAYAR      : ${rupiah(payableTotal)}*`,
         `Catatan          : ${value("notes")||"-"}`,"",
-        "Terima kasih 😊 Pembayaran Anda telah kami terima. Terima kasih telah mempercayakan tempat tinggal Anda kepada Kos Rumah Oxygen. Semoga selalu nyaman dan betah tinggal bersama kami. Salam hangat, Management Kos Rumah Oxygen 🌿."
+        "https://bit.ly/rumahoxygen Terimakasih 😊 Pembayaran Anda telah kami terima. Terima kasih telah mempercayakan tempat tinggal Anda kepada Kos Rumah Oxygen. Semoga selalu nyaman dan betah tinggal bersama kami. Salam hangat, Management Kos Rumah Oxygen 🌿."
       ].join("\n");
     }
 
