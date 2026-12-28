@@ -280,7 +280,7 @@
     category:"Kos",
     price:2850000,
     description:"Kamar Kos Type A dengan fasilitas nyaman.",
-    image:"https://cdn.phototourl.com/anon/2026-11-14-1e0f454f-147f-4998-8c73-488dc507ffa0.png",
+    image:"https://cdn.phototourl.com/anon/2026-12-28-3d636443-9385-4d38-b108-e5cd12d84112.png",
     icon:"🏠"
   },
   {
@@ -298,7 +298,7 @@
     category:"Kos",
     price:1800000,
     description:"Kamar Kos Type C.",
-    image:"https://cdn.phototourl.com/anon/2026-11-15-76cf27c1-bebe-474d-bc74-19ca5bf6e99c.png",
+    image:"https://cdn.phototourl.com/anon/2026-12-28-3d636443-9385-4d38-b108-e5cd12d84112.png",
     icon:"🏠"
   },
   {
