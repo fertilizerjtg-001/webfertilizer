@@ -271,26 +271,158 @@
 
     // Isi deskripsi berdasarkan label resmi produk. Jangan mencantumkan klaim/dosis yang belum diverifikasi.
     const PRODUCTS = [
-      {id:1,name:"Kamar Type A",category:"Nutrisi tanaman",price:2850000,description:"Produk nutrisi kompleks untuk kebutuhan perawatan tanaman. Lengkapi keterangan komposisi, manfaat, dosis, dan cara aplikasi berdasarkan label resmi.",image:"https://cdn.phototourl.com/anon/2026-11-14-1e0f454f-147f-4998-8c73-488dc507ffa0.png",icon:"🌿"},
-      {id:2,name:"Kamar Type B",category:"Perawatan tanaman",price:2500000,description:"Produk dengan nama dagang Booster Buah. Tambahkan informasi fungsi, jenis tanaman sasaran, dosis, dan waktu aplikasi sesuai petunjuk resmi produk.",image:"https://cdn.phototourl.com/anon/2026-11-15-9a2b1c92-39ce-4fe3-b2ae-d0497811c73d.png",icon:"🌱"},
-      {id:3,name:"Kamar Type C",category:"ZPT",price:1800000,description:"Produk kategori zat pengatur tumbuh sesuai penamaan produk. Lengkapi kandungan bahan aktif, sasaran penggunaan, dosis, dan cara aplikasi dari label resmi.",image:"https://cdn.phototourl.com/anon/2026-11-15-76cf27c1-bebe-474d-bc74-19ca5bf6e99c.png",icon:"🌾"},
-      {id:4,name:"Jasa Kebersihan Kamar @ 4",category:"Perawatan tanaman",price:250000,description:"Produk PINOZ Super Serum. Masukkan uraian manfaat, kandungan, tanaman sasaran, dan petunjuk penggunaan yang tercantum pada kemasan resmi.",image:"https://cdn.phototourl.com/anon/2026-11-14-1e0f454f-147f-4998-8c73-488dc507ffa0.png",icon:"🍃"},
-      {id:5,name:"Jasa Cuci Gosok @ 8",category:"Perlindungan tanaman",price:250000,description:"Produk dengan nama dagang Anti Virus. Pastikan keterangan fungsi, organisme sasaran, status/perizinan, dan cara penggunaan ditulis sesuai label resmi.",image:"https://cdn.phototourl.com/anon/2026-11-15-8091da48-32ef-4b4e-9285-5c5e1a51184b.png",icon:"🪴"},
-      {id:6,name:"Air Galon",category:"Nutrisi tanaman",price:30000,description:"Produk suplemen makro. Lengkapi daftar unsur/kandungan, manfaat, tanaman sasaran, dosis, dan cara aplikasi berdasarkan informasi resmi pada kemasan.",image:"https://cdn.phototourl.com/anon/2026-11-14-1e0f454f-147f-4998-8c73-488dc507ffa0.png",icon:"🌻"},
-      {id:7,name:"Tea, Coffee, Snack (Free in January 2027)",category:"Perawatan tanah",price:0,description:"Produk dengan nama dagang Booster Tanah. Tambahkan informasi komposisi, fungsi, dosis, dan metode aplikasi sesuai label resmi produk.",image:"https://cdn.phototourl.com/anon/2026-11-14-1e0f454f-147f-4998-8c73-488dc507ffa0.png",icon:"🌻"},
-      {id:8,name:"PINOZ Home Service",category:"Perawatan tanah",price:0,description:"Produk dengan nama dagang Booster Tanah. Tambahkan informasi komposisi, fungsi, dosis, dan metode aplikasi sesuai label resmi produk.",image:"https://cdn.phototourl.com/anon/2026-11-14-1e0f454f-147f-4998-8c73-488dc507ffa0.png",icon:"🌻"}
-    ];
+  // =========================
+  // ID 1–8 : PRODUK KOS
+  // =========================
+  {
+    id:1,
+    name:"Kamar Type A",
+    category:"Kos",
+    price:2850000,
+    description:"Kamar Kos Type A dengan fasilitas nyaman.",
+    image:"https://cdn.phototourl.com/anon/2026-11-14-1e0f454f-147f-4998-8c73-488dc507ffa0.png",
+    icon:"🏠"
+  },
+  {
+    id:2,
+    name:"Kamar Type B",
+    category:"Kos",
+    price:2500000,
+    description:"Kamar Kos Type B dengan fasilitas pendukung.",
+    image:"https://cdn.phototourl.com/anon/2026-11-15-9a2b1c92-39ce-4fe3-b2ae-d0497811c73d.png",
+    icon:"🏠"
+  },
+  {
+    id:3,
+    name:"Kamar Type C",
+    category:"Kos",
+    price:1800000,
+    description:"Kamar Kos Type C.",
+    image:"https://cdn.phototourl.com/anon/2026-11-15-76cf27c1-bebe-474d-bc74-19ca5bf6e99c.png",
+    icon:"🏠"
+  },
+  {
+    id:4,
+    name:"Jasa Kebersihan Kamar",
+    category:"Layanan Kos",
+    price:250000,
+    description:"Layanan kebersihan kamar.",
+    image:"",
+    icon:"🧹"
+  },
+  {
+    id:5,
+    name:"Jasa Cuci Gosok",
+    category:"Layanan Kos",
+    price:250000,
+    description:"Layanan laundry cuci dan gosok.",
+    image:"",
+    icon:"👕"
+  },
+  {
+    id:6,
+    name:"Air Galon",
+    category:"Kebutuhan Kos",
+    price:30000,
+    description:"Air galon untuk kebutuhan penghuni kos.",
+    image:"",
+    icon:"💧"
+  },
+  {
+    id:7,
+    name:"Tea, Coffee, Snack",
+    category:"Fasilitas Kos",
+    price:0,
+    description:"Fasilitas minuman dan snack gratis.",
+    image:"",
+    icon:"☕"
+  },
+  {
+    id:8,
+    name:"PINOZ Home Service",
+    category:"Layanan Kos",
+    price:0,
+    description:"Layanan home service.",
+    image:"",
+    icon:"🏠"
+  },
 
-    const PRODUCTS = [
-      {id:11,name:"Kamar Type A",category:"Nutrisi tanaman",price:2850000,description:"Produk nutrisi kompleks untuk kebutuhan perawatan tanaman. Lengkapi keterangan komposisi, manfaat, dosis, dan cara aplikasi berdasarkan label resmi.",image:"https://cdn.phototourl.com/anon/2026-11-14-1e0f454f-147f-4998-8c73-488dc507ffa0.png",icon:"🌿"},
-      {id:12,name:"Kamar Type B",category:"Perawatan tanaman",price:2500000,description:"Produk dengan nama dagang Booster Buah. Tambahkan informasi fungsi, jenis tanaman sasaran, dosis, dan waktu aplikasi sesuai petunjuk resmi produk.",image:"https://cdn.phototourl.com/anon/2026-11-15-9a2b1c92-39ce-4fe3-b2ae-d0497811c73d.png",icon:"🌱"},
-      {id:13,name:"Kamar Type C",category:"ZPT",price:1800000,description:"Produk kategori zat pengatur tumbuh sesuai penamaan produk. Lengkapi kandungan bahan aktif, sasaran penggunaan, dosis, dan cara aplikasi dari label resmi.",image:"https://cdn.phototourl.com/anon/2026-11-15-76cf27c1-bebe-474d-bc74-19ca5bf6e99c.png",icon:"🌾"},
-      {id:14,name:"Jasa Kebersihan Kamar @ 4",category:"Perawatan tanaman",price:250000,description:"Produk PINOZ Super Serum. Masukkan uraian manfaat, kandungan, tanaman sasaran, dan petunjuk penggunaan yang tercantum pada kemasan resmi.",image:"https://cdn.phototourl.com/anon/2026-11-14-1e0f454f-147f-4998-8c73-488dc507ffa0.png",icon:"🍃"},
-      {id:15,name:"Jasa Cuci Gosok @ 8",category:"Perlindungan tanaman",price:250000,description:"Produk dengan nama dagang Anti Virus. Pastikan keterangan fungsi, organisme sasaran, status/perizinan, dan cara penggunaan ditulis sesuai label resmi.",image:"https://cdn.phototourl.com/anon/2026-11-15-8091da48-32ef-4b4e-9285-5c5e1a51184b.png",icon:"🪴"},
-      {id:16,name:"Air Galon",category:"Nutrisi tanaman",price:30000,description:"Produk suplemen makro. Lengkapi daftar unsur/kandungan, manfaat, tanaman sasaran, dosis, dan cara aplikasi berdasarkan informasi resmi pada kemasan.",image:"https://cdn.phototourl.com/anon/2026-11-14-1e0f454f-147f-4998-8c73-488dc507ffa0.png",icon:"🌻"},
-      {id:17,name:"Tea, Coffee, Snack (Free in January 2027)",category:"Perawatan tanah",price:0,description:"Produk dengan nama dagang Booster Tanah. Tambahkan informasi komposisi, fungsi, dosis, dan metode aplikasi sesuai label resmi produk.",image:"https://cdn.phototourl.com/anon/2026-11-14-1e0f454f-147f-4998-8c73-488dc507ffa0.png",icon:"🌻"},
-      {id:18,name:"PINOZ Home Service",category:"Perawatan tanah",price:0,description:"Produk dengan nama dagang Booster Tanah. Tambahkan informasi komposisi, fungsi, dosis, dan metode aplikasi sesuai label resmi produk.",image:"https://cdn.phototourl.com/anon/2026-11-14-1e0f454f-147f-4998-8c73-488dc507ffa0.png",icon:"🌻"}
-    ];
+  // =========================
+  // ID 11–18 : SUBGROUP MAKANAN
+  // =========================
+  {
+    id:11,
+    name:"Cup Cup Delight Green Tea Lemonade",
+    category:"Minuman",
+    price:0,
+    description:"Minuman segar perpaduan green tea dan lemonade dengan sensasi rasa menyegarkan.",
+    image:"",
+    icon:"🍵"
+  },
+  {
+    id:12,
+    name:"Es Pisang Ijo",
+    category:"Dessert",
+    price:0,
+    description:"Hidangan khas dengan pisang berbalut adonan hijau, disajikan bersama saus manis dan pelengkap.",
+    image:"",
+    icon:"🍌"
+  },
+  {
+    id:13,
+    name:"Risol Sayur Jamur Kuping",
+    category:"Snack",
+    price:0,
+    description:"Risol gurih dengan isian sayuran dan jamur kuping, cocok sebagai camilan.",
+    image:"",
+    icon:"🥟"
+  },
+  {
+    id:14,
+    name:"Puding Strawberry Cream",
+    category:"Dessert",
+    price:0,
+    description:"Puding lembut dengan topping buah strawberry dan cream.",
+    image:"",
+    icon:"🍓"
+  },
+  {
+    id:15,
+    name:"Puding Oreo Cream",
+    category:"Dessert",
+    price:0,
+    description:"Puding lembut dengan topping Oreo dan cream.",
+    image:"",
+    icon:"🍮"
+  },
+  {
+    id:16,
+    name:"Snack Special",
+    category:"Snack",
+    price:0,
+    description:"Pilihan camilan spesial PINOZ. Detail menu dan harga dapat disesuaikan.",
+    image:"",
+    icon:"🍱"
+  },
+  {
+    id:17,
+    name:"Food Special",
+    category:"Makanan",
+    price:0,
+    description:"Menu makanan spesial PINOZ. Detail menu dan harga dapat disesuaikan.",
+    image:"",
+    icon:"🍛"
+  },
+  {
+    id:18,
+    name:"PINOZ Food Package",
+    category:"Paket Makanan",
+    price:0,
+    description:"Paket makanan pilihan PINOZ untuk kebutuhan pelanggan.",
+    image:"",
+    icon:"🍱"
+  }
+];
     
     let cart = [];
     let selectedProductId = null;
