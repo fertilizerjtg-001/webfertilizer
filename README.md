@@ -352,7 +352,7 @@
   // =========================
   {
     id:11,
-    name:"Cup Cup Delight Green Tea Lemonade",
+    name:"Green Tea Lemonade - Cup Cup Delight ",
     category:"Minuman",
     price:12000,
     description:"Minuman segar perpaduan green tea dan lemonade dengan sensasi rasa menyegarkan.",
@@ -361,7 +361,7 @@
   },
   {
     id:12,
-    name:"Es Pisang Ijo",
+    name:"Es Pisang Ijo - Cup Cup Delight ",
     category:"Dessert",
     price:15000,
     description:"Hidangan khas dengan pisang berbalut adonan hijau, disajikan bersama saus manis dan pelengkap.",
@@ -370,7 +370,7 @@
   },
   {
     id:13,
-    name:"Risol Sayur Jamur Kuping isi 3",
+    name:"Risol Sayur Jamur Kuping isi 3 - Cup Cup Delight ",
     category:"Snack",
     price:10000,
     description:"Risol gurih dengan isian sayuran dan jamur kuping, cocok sebagai camilan.",
@@ -379,7 +379,7 @@
   },
   {
     id:14,
-    name:"Puding Strawberry Cream",
+    name:"Puding Strawberry Cream - Cup Cup Delight ",
     category:"Dessert",
     price:10000,
     description:"Puding lembut dengan topping buah strawberry dan cream.",
@@ -388,7 +388,7 @@
   },
   {
     id:15,
-    name:"Puding Oreo Cream",
+    name:"Puding Oreo Cream - Cup Cup Delight ",
     category:"Dessert",
     price:12000,
     description:"Puding lembut dengan topping Oreo dan cream.",
@@ -397,7 +397,7 @@
   },
   {
     id:16,
-    name:"Free Snack Special Promotion",
+    name:"Free Snack Special Promotion (Bolu Pandan) -Cup Cup Delight  ",
     category:"Snack",
     price:0,
     description:"Pilihan camilan spesial . Detail menu dan harga dapat disesuaikan.",
