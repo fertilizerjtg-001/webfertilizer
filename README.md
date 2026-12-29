@@ -289,7 +289,7 @@
     category:"Kos",
     price:2500000,
     description:"Kamar Kos Type B dengan fasilitas pendukung.",
-    image:"https://cdn.phototourl.com/anon/2026-11-15-9a2b1c92-39ce-4fe3-b2ae-d0497811c73d.png",
+    image:"https://cdn.phototourl.com/anon/2026-12-28-3d636443-9385-4d38-b108-e5cd12d84112.png",
     icon:"🏠"
   },
   {
@@ -307,16 +307,15 @@
     category:"Layanan Kos",
     price:250000,
     description:"Layanan kebersihan kamar.",
-    image:"",
+    image:"https://cdn.phototourl.com/anon/2026-12-29-1bc75b3e-f0b3-4d79-8bff-e1cb06aa33e5.png",
     icon:"🧹"
-  },
   {
     id:5,
     name:"Jasa Cuci Gosok",
     category:"Layanan Kos",
     price:250000,
     description:"Layanan laundry cuci dan gosok.",
-    image:"",
+    image:"https://cdn.phototourl.com/anon/2026-12-29-b075c65c-1c36-492d-af99-008a75746ce2.png",
     icon:"👕"
   },
   {
@@ -325,7 +324,7 @@
     category:"Kebutuhan Kos",
     price:30000,
     description:"Air galon untuk kebutuhan penghuni kos.",
-    image:"",
+    image:"https://cdn.phototourl.com/anon/2026-12-29-4203ff77-27c6-428b-b982-63f61638c75b.png",
     icon:"💧"
   },
   {
@@ -334,7 +333,7 @@
     category:"Fasilitas Kos",
     price:0,
     description:"Fasilitas minuman dan snack gratis di kosan selama Januari 2027.",
-    image:"",
+    image:"https://cdn.phototourl.com/anon/2026-12-29-4203ff77-27c6-428b-b982-63f61638c75b.png",
     icon:"☕"
   },
   {
