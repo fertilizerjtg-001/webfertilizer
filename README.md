@@ -309,6 +309,7 @@
     description:"Layanan kebersihan kamar.",
     image:"https://cdn.phototourl.com/anon/2026-12-29-1bc75b3e-f0b3-4d79-8bff-e1cb06aa33e5.png",
     icon:"🧹"
+  },
   {
     id:5,
     name:"Jasa Cuci Gosok",
