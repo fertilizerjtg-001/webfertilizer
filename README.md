@@ -325,7 +325,7 @@
     category:"Kebutuhan Kos",
     price:30000,
     description:"Air galon untuk kebutuhan penghuni kos.",
-    image:"https://cdn.phototourl.com/anon/2026-12-29-4203ff77-27c6-428b-b982-63f61638c75b.png",
+    image:"https://cdn.phototourl.com/anon/2026-12-29-3f8ab8fd-da4c-44f6-af4c-42eee88dcc13.jpg",
     icon:"💧"
   },
   {
@@ -408,9 +408,9 @@
     id:17,
     name:"Delivery Fee Wonosobo Area",
     category:"Makanan",
-    price:12000,
+    price:15000,
     description:"Menu makanan spesial PINOZ. Detail menu dan harga dapat disesuaikan.",
-    image:"",
+    image:"https://cdn.phototourl.com/anon/2026-12-29-dcf62607-2715-4e21-8549-3092a00e25d2.png",
     icon:"🍛"
   },
   {
@@ -419,7 +419,7 @@
     category:"Paket Makanan",
     price:0,
     description:"Paket makanan pilihan PINOZ untuk kebutuhan pelanggan.",
-    image:"",
+    image:"https://cdn.phototourl.com/anon/2026-12-29-0080b35d-a40e-411f-a668-18e7fdbbf4f5.png",
     icon:"🍱"
   }
 ];
