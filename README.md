@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="PINOZ Store - katalog produk dan pemesanan produk pertanian melalui WhatsApp.">
+  <meta name="description" content="RO Store - katalog produk dan pemesanan produk pertanian melalui WhatsApp.">
   <meta name="theme-color" content="#0c4f31">
-  <title>PINOZ Store | Belanja Produk Pertanian</title>
+  <title>RO Store | Belanja Produk Pertanian</title>
   <style>
     :root{--green:#167447;--dark:#0c4f31;--mint:#eaf7ef;--lime:#b9e769;--ink:#183329;--muted:#687b71;--line:#e3ece6;--bg:#f7faf7;--shadow:0 12px 32px rgba(18,65,42,.09)}
     *{box-sizing:border-box}
@@ -158,10 +158,10 @@
   </style>
 </head>
 <body>
-  <div class="topbar">Selamat datang di PINOZ Store • Pemesanan mudah melalui WhatsApp</div>
+  <div class="topbar">Selamat datang di RO Store • Pemesanan mudah melalui WhatsApp</div>
   <header>
     <nav class="nav">
-      <a class="brand" href="#"><span class="brand-mark">✳</span> PINOZ</a>
+      <a class="brand" href="#"><span class="brand-mark">✳</span> RO</a>
       <div class="nav-links"><a href="#produk">Produk</a><a href="#cara-pesan">Cara Pemesanan</a><a href="#checkout">Checkout</a></div>
       <button class="cart-button" type="button" id="go-cart">🛒 Keranjang (<span id="cart-count">0</span>)</button>
     </nav>
@@ -171,12 +171,12 @@
     <section class="hero">
       <div class="hero-inner">
         <div>
-          <span class="eyebrow">PINOZ • Solusi kebutuhan pertanian</span>
-          <h1>Dukung pertanian<br>lebih produktif.</h1>
-          <p>Temukan produk Pinoz untuk membantu memenuhi kebutuhan pertanian Anda. Pilih produk, lihat detailnya, masukkan ke keranjang, lalu kirim pesanan langsung melalui WhatsApp.</p>
+          <span class="eyebrow">RO • Solusi kebutuhan Kos dan Konsumsi</span>
+          <h1>Dukung UMKM<br>lebih produktif.</h1>
+          <p>Temukan produk RO untuk membantu memenuhi kebutuhan harian Anda. Pilih produk, lihat detailnya, masukkan ke keranjang, lalu kirim pesanan langsung melalui WhatsApp.</p>
           <div class="hero-actions"><a class="btn btn-primary" href="#produk">Lihat Produk</a><a class="btn btn-light" href="#cara-pesan">Cara Pemesanan</a></div>
         </div>
-        <div class="hero-art"><div><div class="leaf">🌱</div><strong>Tumbuh • Rawat • Panen</strong><span>Mulai pemesanan produk Pinoz di sini</span></div></div>
+        <div class="hero-art"><div><div class="leaf">🌱</div><strong>Nyaman • Halal • Amanah</strong><span>Mulai pemesanan produk RO di sini</span></div></div>
       </div>
     </section>
     <section class="section" id="produk">
@@ -243,7 +243,7 @@
       </div>
     </section>
   </main>
-  <footer><strong>PINOZ STORE</strong><p>Solusi kebutuhan pertanian Anda.</p><span>© <span id="year"></span> PINOZ Store. All rights reserved.</span></footer>
+  <footer><strong>RO STORE</strong><p>Solusi kebutuhan harian Anda.</p><span>© <span id="year"></span> RO Store. All rights reserved.</span></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -564,7 +564,7 @@
         `Diskon               : ${discountRate}%`,
         `Potongan Diskon: -${rupiah(discountAmount)}`,
         `*TOTAL BAYAR      : ${rupiah(payableTotal)}*`,
-        `Catatan          : ${value("notes")||"-"}`,"",
+        `Catatan            : ${value("notes")||"-"}`,"",
         "https://bit.ly/rumahoxygen Terimakasih 😊 Pembayaran Anda telah kami terima. Terima kasih telah mempercayakan tempat tinggal Anda kepada Kos Rumah Oxygen. Semoga selalu nyaman dan betah tinggal bersama kami. Salam hangat, Management Kos Rumah Oxygen 🌿."
       ].join("\n");
     }
