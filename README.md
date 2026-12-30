@@ -224,7 +224,7 @@
     </section>
   </main>
 
-  <footer><strong>Rumah Oxygen</strong><p>Solusi kebutuhan harian Anda.</p><span>© <span id="year"></span> RO Store. All rights reserved.</span></footer>
+  <footer><strong>RO STORE</strong><p>Solusi kebutuhan harian Anda.</p><span>© <span id="year"></span> RO Store. All rights reserved.</span></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -419,7 +419,7 @@
         +pad(d.getMonth()+1)
         +pad(d.getDate());
       const secondCode=pad(d.getSeconds());
-      const customerDigits=String($("customer-phone").value||"").replace(/\\D/g,"");
+      const customerDigits=String($("customer-phone").value||"").replace(/\D/g,"");
       const customerCode=customerDigits.slice(-5).padStart(5,"0");
       return "RO-"+dateCode+secondCode+customerCode;
     }
@@ -593,29 +593,29 @@
       ).join("\n");
 
       return [
-        "*INVOICE Rumah Oxygen*",
-        "No. Invoice        : "+invoice.invoiceNo,
+        "*INVOICE RumahOxygen*",
+        "No. Invoice      : "+invoice.invoiceNo,
         "",
         "*DATA CUSTOMER*",
-        "Nama            : "+val("customer-name"),
-        "No. WhatsApp    : "+(val("customer-phone")||"-"),
-        "Alamat          : "+val("street"),
-        "RT/RW           : "+val("rt")+"/"+val("rw"),
-        "Desa/Kelurahan  : "+val("kelurahan"),
-        "Kecamatan       : "+val("kecamatan"),
-        "Kabupaten/Kota  : "+val("kota"),
-        "Kode Pos        : "+val("kodepos"),
+        "Nama             : "+val("customer-name"),
+        "No. WhatsApp     : "+(val("customer-phone")||"-"),
+        "Alamat           : "+val("street"),
+        "RT/RW            : "+val("rt")+"/"+val("rw"),
+        "Desa/Kelurahan   : "+val("kelurahan"),
+        "Kecamatan        : "+val("kecamatan"),
+        "Kabupaten/Kota   : "+val("kota"),
+        "Kode Pos         : "+val("kodepos"),
         "",
         "*DETAIL PESANAN*",
         orderLines,
         "",
-        "*TOTAL PESANAN  : "+rupiah(totals.total)+"*",
-        "Diskon          : "+totals.discountRate+"%",
-        "Potongan Diskon : -"+rupiah(totals.discountAmount),
-        "*TOTAL BAYAR    : "+rupiah(totals.payableTotal)+"*",
-        "Catatan         : "+(val("notes")||"-"),
+        "*TOTAL PESANAN   : "+rupiah(totals.total)+"*",
+        "Diskon           : "+totals.discountRate+"%",
+        "Potongan Diskon  : -"+rupiah(totals.discountAmount),
+        "*TOTAL BAYAR     : "+rupiah(totals.payableTotal)+"*",
+        "Catatan          : "+(val("notes")||"-"),
         "",
-        "Invoice PDF disiapkan. Terima kasih telah menggunakan layanan Rumahoxygen."
+        "Invoice PDF disiapkan. Terima kasih telah menggunakan layanan RumahOxygen."
       ].join("\n");
     }
 
@@ -652,6 +652,8 @@
       const link=document.createElement("a");
       link.href=objectURL;
       link.download=invoice.filename;
+      link.style.display="none";
+      link.setAttribute("aria-hidden","true");
       document.body.appendChild(link);
       link.click();
       link.remove();
