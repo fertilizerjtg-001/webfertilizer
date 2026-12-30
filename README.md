@@ -19,16 +19,13 @@
       --bg: #f7faf7;
       --shadow: 0 12px 32px rgba(18, 65, 42, 0.09);
     }
-
     {
       box-sizing: border-box;
     }
-
     html {
       scroll-behavior: smooth;
       scroll-padding-top: 90px;
     }
-
     body {
       margin: 0;
       font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -36,7 +33,6 @@
       background: var(--bg);
       line-height: 1.5;
     }
-
     button,
     input,
     textarea,
