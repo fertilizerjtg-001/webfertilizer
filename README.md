@@ -1,17 +1,21 @@
-
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="RO Store - katalog produk dan pemesanan produk pertanian melalui WhatsApp.">
+  <meta name="description" content="RO Store - katalog produk dan pemesanan melalui WhatsApp.">
   <meta name="theme-color" content="#0c4f31">
-  <title>RO Store | Belanja Produk Pertanian</title>
+  <title>RO Store | Belanja Produk</title>
+
+  <!-- Library untuk membuat invoice PDF di browser, cocok untuk GitHub Pages -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+
   <style>
     :root{--green:#167447;--dark:#0c4f31;--mint:#eaf7ef;--lime:#b9e769;--ink:#183329;--muted:#687b71;--line:#e3ece6;--bg:#f7faf7;--shadow:0 12px 32px rgba(18,65,42,.09)}
     *{box-sizing:border-box}
     html{scroll-behavior:smooth;scroll-padding-top:90px}
     body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
-    button,input,textarea{font:inherit}button{cursor:pointer}
+    button,input,textarea,select{font:inherit}button{cursor:pointer}
     .topbar{background:var(--dark);color:#e9fff1;text-align:center;padding:8px 12px;font-size:12px}
     header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
     .nav{max-width:1160px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
@@ -38,15 +42,15 @@
     .section-head p{margin:0;color:var(--muted);font-size:13px}
     .products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
     .product{min-width:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 5px 20px #14462d0a;display:flex;flex-direction:column}
-    .product-image{height:210px;display:grid;place-items:center;position:relative;background:linear-gradient(145deg,#eaf7ef,#f8fbea);overflow:hidden}
-    .product-image img{width:100%;height:100%;object-fit:contain;padding:12px;display:block}
+    .product-image{height:190px;min-height:190px;width:100%;padding:8px;display:grid;place-items:center;position:relative;background:linear-gradient(145deg,#eaf7ef,#f8fbea);overflow:hidden}
+    .product-image img{width:100%;height:100%;object-fit:contain;object-position:center;padding:4px;display:block}
     .placeholder{text-align:center;padding:16px;color:var(--green)}
     .placeholder b{display:block;font-size:55px;line-height:1.2}
     .placeholder span{font-size:10px;font-weight:900;letter-spacing:1px}
-    .product-body{padding:17px;display:flex;flex-direction:column;flex:1}
+    .product-body{padding:14px;display:flex;flex-direction:column;flex:1}
     .product-tag{align-self:flex-start;color:var(--green);background:var(--mint);border-radius:99px;padding:4px 8px;font-size:10px;font-weight:900;text-transform:uppercase}
     .product h3{font-size:18px;line-height:1.3;margin:10px 0 6px}
-    .product-desc{color:var(--muted);font-size:13px;line-height:1.65;min-height:62px}
+    .product-desc{color:var(--muted);font-size:13px;line-height:1.65;min-height:0}
     .product-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
     .price{font-size:17px;font-weight:950;color:var(--dark)}
     .product-actions{display:flex;gap:8px;flex-wrap:wrap}
@@ -95,7 +99,6 @@
     .modal h3{margin:0;font-size:21px}.modal-close{border:0;background:var(--mint);color:var(--dark);border-radius:9px;width:35px;height:35px;font-size:20px}
     .modal p{color:var(--muted);font-size:14px;line-height:1.7}
     .modal-note{padding:12px;border-radius:10px;background:var(--mint);font-size:12px;color:var(--dark)}
-
     .zoom-backdrop{position:fixed;inset:0;background:rgba(4,18,11,.94);display:none;align-items:center;justify-content:center;padding:18px;z-index:100}
     .zoom-backdrop.open{display:flex}
     .zoom-content{position:relative;width:min(96vw,900px);height:min(90vh,900px);display:flex;align-items:center;justify-content:center}
@@ -103,56 +106,32 @@
     .zoom-close{position:absolute;top:-10px;right:-5px;width:42px;height:42px;border:0;border-radius:50%;background:#fff;color:#123b28;font-size:28px;line-height:1;z-index:2;box-shadow:0 3px 16px #0005}
     .zoom-caption{position:absolute;bottom:-30px;left:0;right:0;text-align:center;color:#fff;font-size:13px;font-weight:700}
     [hidden]{display:none!important}
-    /* Breakpoint dibuat lebih longgar agar browser HP yang memakai lebar layout desktop tetap nyaman. */
-    @media(max-width:1100px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-links{display:none}}
+    @media(max-width:1100px){.nav-links{display:none}}
     @media(max-width:700px){
       .hero-inner{grid-template-columns:1fr;padding:38px 16px;gap:22px}
       .hero-art{min-height:165px}.hero-art .leaf{font-size:58px}
-      .section{padding:38px 15px}.section-head{align-items:flex-start;flex-direction:column;gap:7px}
-      .products{grid-template-columns:1fr;gap:14px}
-      .product{display:grid;grid-template-columns: minmax(105px,34%) minmax(0,1fr);align-items:stretch}
-      .product-image{height:100%;min-height:190px}
-      .product-body{padding:13px}
-      .product h3{font-size:16px}
-      .product-desc{font-size:12px;min-height:0}
-      .product-bottom{align-items:flex-start;flex-direction:column;margin-top:10px}
-      .price{font-size:16px}
+      .section{padding:38px 10px}.section-head{align-items:flex-start;flex-direction:column;gap:7px}
+      .products{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+      .product-image{height:115px;min-height:115px;padding:5px}
+      .product-body{padding:9px}
+      .product h3{font-size:12px;line-height:1.3;margin:7px 0 4px}
+      .product-tag{font-size:8px;padding:3px 5px}
+      .product-desc{font-size:10px;line-height:1.4}
+      .product-bottom{display:flex;flex-direction:column;align-items:stretch;gap:7px;margin-top:9px}
+      .price{font-size:11px}
+      .product-actions{display:flex;flex-direction:column;gap:5px}
+      .add-btn,.detail-btn{width:100%;padding:7px 4px;font-size:10px}
       .how-inner{grid-template-columns:1fr;padding:28px 15px}
       .checkout-layout{grid-template-columns:1fr}
       .panel{padding:16px}
       .nav{padding:10px 14px}.brand{font-size:19px}
       .cart-button{padding:9px 11px;font-size:12px}
-    }
-    /* Katalog 3 produk per baris, termasuk layar HP. Gambar utuh tanpa crop. */
-    .products{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .product{display:flex;flex-direction:column;min-width:0}
-    .product-image{height:190px;min-height:190px;width:100%;padding:8px}
-    .product-image img{width:100%;height:100%;object-fit:contain;object-position:center;padding:4px}
-    .product-body{padding:14px}
-    .product-desc{min-height:0}
-    @media(max-width:700px){
-      .products{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-      .product{display:flex;flex-direction:column}
-      .product-image{height:115px;min-height:115px;padding:5px}
-      .product-image img{object-fit:contain;padding:2px}
-      .product-body{padding:9px}
-      .product h3{font-size:12px;line-height:1.3;margin:7px 0 4px}
-      .product-tag{font-size:8px;padding:3px 5px}
-      .product-desc{font-size:10px;line-height:1.4;min-height:0}
-      .product-bottom{display:flex;flex-direction:column;align-items:stretch;gap:7px;margin-top:9px}
-      .price{font-size:11px}
-      .product-actions{display:flex;flex-direction:column;gap:5px}
-      .add-btn,.detail-btn{width:100%;padding:7px 4px;font-size:10px}
-      .section{padding-left:10px;padding-right:10px}
       .section-head p{font-size:11px}
     }
     @media(max-width:390px){
-      .products{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-      .product-image{height:100px;min-height:100px}
-      .product-body{padding:7px}
-      .product h3{font-size:11px}
-      .product-desc{font-size:9px}
-      .price{font-size:10px}
+      .products{gap:7px}.product-image{height:100px;min-height:100px}
+      .product-body{padding:7px}.product h3{font-size:11px}
+      .product-desc{font-size:9px}.price{font-size:10px}
       .form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
     }
   </style>
@@ -179,10 +158,11 @@
         <div class="hero-art"><div><div class="leaf">🌱</div><strong>Nyaman • Halal • Amanah</strong><span>Mulai pemesanan produk RO di sini</span></div></div>
       </div>
     </section>
+
     <section class="section" id="produk">
       <div class="section-head">
         <div><div class="section-kicker">Katalog pilihan</div><h2>Produk Pinoz</h2></div>
-        <p>7 produk katalog • Tekan “Detail” untuk membaca keterangan produk.</p>
+        <p>16 produk tersedia • Tekan “Detail” untuk membaca keterangan produk.</p>
       </div>
       <div class="products" id="product-list" aria-live="polite"></div>
     </section>
@@ -191,7 +171,7 @@
       <div class="how-inner">
         <div class="step"><b>01</b><h3>Pilih Produk</h3><p>Jelajahi katalog, baca detail produk, lalu tambahkan produk yang dibutuhkan ke keranjang.</p></div>
         <div class="step"><b>02</b><h3>Isi Data Customer</h3><p>Lengkapi nama, alamat, dan detail pesanan agar admin dapat memprosesnya.</p></div>
-        <div class="step"><b>03</b><h3>Kirim via WhatsApp</h3><p>Periksa jumlah dan total pesanan, kemudian kirim ringkasan pesanan ke WhatsApp admin.</p></div>
+        <div class="step"><b>03</b><h3>Kirim Invoice PDF</h3><p>Sistem membuat invoice PDF dan membuka pilihan berbagi melalui WhatsApp.</p></div>
       </div>
     </section>
 
@@ -209,15 +189,15 @@
               <option value="5">Diskon 5%</option>
               <option value="7">Diskon 7%</option>
               <option value="10">Diskon 10%</option>
-             <option value="25">Diskon 25%</option>
-             <option value="30">Diskon 30%</option>
-             
+              <option value="25">Diskon 25%</option>
+              <option value="30">Diskon 30%</option>
             </select>
             <div class="discount-hint">Diskon dihitung otomatis dari total pesanan.</div>
             <div class="discount-row"><span>Potongan diskon</span><strong id="discount-amount">−Rp0</strong></div>
             <div class="payable-row"><span>Total Bayar</span><strong id="payable-total">Rp0</strong></div>
           </div>
         </div>
+
         <div class="panel">
           <h3>Data Customer</h3>
           <form id="order-form">
@@ -230,31 +210,31 @@
               <div class="field"><label for="kecamatan">Kecamatan *</label><input id="kecamatan" required></div>
               <div class="field"><label for="kota">Kabupaten / Kota *</label><input id="kota" required></div>
               <div class="field"><label for="kodepos">Kode Pos *</label><input id="kodepos" inputmode="numeric" required placeholder="5 digit"></div>
-              <div class="field full"><label for="customer-phone">Nomor WhatsApp pelanggan (opsional)</label><input id="customer-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Contoh: 081234567890"><div class="hint">Isi nomor WhatsApp pelanggan. Tombol khusus akan membuka chat pelanggan dengan ringkasan pesanan yang sama.</div></div>
-              <div class="field full"><label for="notes">Catatan pemesanan (opsional)</label><textarea id="notes" placeholder="Jumlah tambahan, patokan alamat, atau catatan lainnya"></textarea></div>
+              <div class="field full"><label for="customer-phone">Nomor WhatsApp pelanggan (opsional)</label><input id="customer-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Contoh: 081234567890"><div class="hint">Nomor ini menjadi tujuan jika memakai tombol kirim ke pelanggan.</div></div>
+              <div class="field full"><label for="notes">Catatan pemesanan (opsional)</label><textarea id="notes" placeholder="Patokan alamat atau catatan lainnya"></textarea></div>
             </div>
             <div class="send-actions">
-              <button class="submit" type="submit">1. Kirim ke WhatsApp Admin →</button>
-              <button class="submit submit-customer" type="button" id="send-customer-wa">2. Kirim ke WhatsApp Pelanggan →</button>
+              <button class="submit" type="submit" id="send-admin-wa">1. Buat & Bagikan Invoice ke Admin →</button>
+              <button class="submit submit-customer" type="button" id="send-customer-wa">2. Kirim Invoice ke WhatsApp Pelanggan →</button>
             </div>
-            <div class="hint">Pilih tujuan pengiriman. WhatsApp akan membuka chat dengan ringkasan pesanan; tekan tombol Kirim di WhatsApp untuk mengirim pesan.</div>
+            <div class="hint">Pada HP yang mendukung berbagi file, pilih WhatsApp dari menu berbagi untuk melampirkan PDF. Jika tidak tersedia, PDF akan diunduh dan chat WhatsApp dibuka agar file dapat dilampirkan manual.</div>
           </form>
         </div>
       </div>
     </section>
   </main>
-  <footer><strong>RO STORE</strong><p>Solusi kebutuhan harian Anda.</p><span>© <span id="year"></span> RO Store. All rights reserved.</span></footer>
+
+  <footer><strong>Rumah Oxygen</strong><p>Solusi kebutuhan harian Anda.</p><span>© <span id="year"></span> RO Store. All rights reserved.</span></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal">
       <div class="modal-head"><div><span class="section-kicker">Informasi produk</span><h3 id="modal-title">Detail Produk</h3></div><button class="modal-close" type="button" id="close-modal" aria-label="Tutup">×</button></div>
       <p id="modal-description"></p>
-      <div class="modal-note">Catatan: manfaat, dosis, komposisi, dan cara penggunaan harus mengikuti label resmi produk. Lengkapi keterangan ini dengan informasi produk yang sebenarnya sebelum dipublikasikan.</div>
+      <div class="modal-note">Catatan: manfaat, dosis, komposisi, dan cara penggunaan harus mengikuti label resmi produk.</div>
       <button class="add-btn" type="button" id="modal-add" style="margin-top:15px">+ Tambahkan ke Keranjang</button>
     </div>
   </div>
-
 
   <div class="zoom-backdrop" id="product-zoom" role="dialog" aria-modal="true" aria-label="Gambar produk ukuran penuh">
     <div class="zoom-content">
@@ -266,184 +246,65 @@
 
   <script>
     "use strict";
-    // Ganti nomor ini dengan nomor WhatsApp admin (format 62xxxxxxxxxx).
+
+    // Nomor WhatsApp admin dalam format internasional tanpa tanda +.
     const ADMIN_WA = "62881025173774";
 
-    // Isi deskripsi berdasarkan label resmi produk. Jangan mencantumkan klaim/dosis yang belum diverifikasi.
     const PRODUCTS = [
-  // =========================
-  // ID 1–8 : PRODUK KOS
-  // =========================
-  {
-    id:1,
-    name:"Kamar Type A",
-    category:"Kos",
-    price:2850000,
-    description:"Kamar Kos Type A dengan fasilitas nyaman.",
-    image:"https://cdn.phototourl.com/anon/2026-12-28-3d636443-9385-4d38-b108-e5cd12d84112.png",
-    icon:"🏠"
-  },
-  {
-    id:2,
-    name:"Kamar Type B",
-    category:"Kos",
-    price:2500000,
-    description:"Kamar Kos Type B dengan fasilitas pendukung.",
-    image:"https://cdn.phototourl.com/anon/2026-12-28-3d636443-9385-4d38-b108-e5cd12d84112.png",
-    icon:"🏠"
-  },
-  {
-    id:3,
-    name:"Kamar Type C",
-    category:"Kos",
-    price:1800000,
-    description:"Kamar Kos Type C.",
-    image:"https://cdn.phototourl.com/anon/2026-12-28-3d636443-9385-4d38-b108-e5cd12d84112.png",
-    icon:"🏠"
-  },
-  {
-    id:4,
-    name:"Jasa Kebersihan Kamar",
-    category:"Layanan Kos",
-    price:250000,
-    description:"Layanan kebersihan kamar.",
-    image:"https://cdn.phototourl.com/anon/2026-12-29-1bc75b3e-f0b3-4d79-8bff-e1cb06aa33e5.png",
-    icon:"🧹"
-  },
-  {
-    id:5,
-    name:"Jasa Cuci Gosok",
-    category:"Layanan Kos",
-    price:250000,
-    description:"Layanan laundry cuci dan gosok.",
-    image:"https://cdn.phototourl.com/anon/2026-12-29-b075c65c-1c36-492d-af99-008a75746ce2.png",
-    icon:"👕"
-  },
-  {
-    id:6,
-    name:"Air Galon",
-    category:"Kebutuhan Kos",
-    price:30000,
-    description:"Air galon untuk kebutuhan penghuni kos.",
-    image:"https://cdn.phototourl.com/anon/2026-12-29-3f8ab8fd-da4c-44f6-af4c-42eee88dcc13.jpg",
-    icon:"💧"
-  },
-  {
-    id:7,
-    name:"Tea, Coffee, Snack",
-    category:"Fasilitas Kos",
-    price:0,
-    description:"Fasilitas minuman dan snack gratis di kosan selama Januari 2027.",
-    image:"https://cdn.phototourl.com/anon/2026-12-29-4203ff77-27c6-428b-b982-63f61638c75b.png",
-    icon:"☕"
-  },
-  {
-    id:8,
-    name:"Home Service",
-    category:"Layanan Kos",
-    price:0,
-    description:"Layanan home service.",
-    image:"",
-    icon:"🏠"
-  },
+      {id:1,name:"Kamar Type A",category:"Kos",price:2850000,description:"Kamar Kos Type A dengan fasilitas nyaman.",image:"https://cdn.phototourl.com/anon/2026-12-28-3d636443-9385-4d38-b108-e5cd12d84112.png",icon:"🏠"},
+      {id:2,name:"Kamar Type B",category:"Kos",price:2500000,description:"Kamar Kos Type B dengan fasilitas pendukung.",image:"https://cdn.phototourl.com/anon/2026-12-28-3d636443-9385-4d38-b108-e5cd12d84112.png",icon:"🏠"},
+      {id:3,name:"Kamar Type C",category:"Kos",price:1800000,description:"Kamar Kos Type C.",image:"https://cdn.phototourl.com/anon/2026-12-28-3d636443-9385-4d38-b108-e5cd12d84112.png",icon:"🏠"},
+      {id:4,name:"Jasa Kebersihan Kamar",category:"Layanan Kos",price:250000,description:"Layanan kebersihan kamar.",image:"https://cdn.phototourl.com/anon/2026-12-29-1bc75b3e-f0b3-4d79-8bff-e1cb06aa33e5.png",icon:"🧹"},
+      {id:5,name:"Jasa Cuci Gosok",category:"Layanan Kos",price:250000,description:"Layanan laundry cuci dan gosok.",image:"https://cdn.phototourl.com/anon/2026-12-29-b075c65c-1c36-492d-af99-008a75746ce2.png",icon:"👕"},
+      {id:6,name:"Air Galon",category:"Kebutuhan Kos",price:30000,description:"Air galon untuk kebutuhan penghuni kos.",image:"https://cdn.phototourl.com/anon/2026-12-29-3f8ab8fd-da4c-44f6-af4c-42eee88dcc13.jpg",icon:"💧"},
+      {id:7,name:"Tea, Coffee, Snack",category:"Fasilitas Kos",price:0,description:"Fasilitas minuman dan snack gratis di kosan selama Januari 2027.",image:"https://cdn.phototourl.com/anon/2026-12-29-4203ff77-27c6-428b-b982-63f61638c75b.png",icon:"☕"},
+      {id:8,name:"Home Service",category:"Layanan Kos",price:0,description:"Layanan home service.",image:"",icon:"🏠"},
+      {id:11,name:"Green Tea Lemonade - Cup Cup Delight",category:"Minuman",price:12000,description:"Minuman segar perpaduan green tea dan lemonade dengan sensasi rasa menyegarkan.",image:"https://cdn.phototourl.com/anon/2026-12-28-d5bdc540-4be2-47c2-868f-f1c320df0fca.jpg",icon:"🍵"},
+      {id:12,name:"Es Pisang Ijo - Cup Cup Delight",category:"Dessert",price:15000,description:"Hidangan khas dengan pisang berbalut adonan hijau, disajikan bersama saus manis dan pelengkap.",image:"https://cdn.phototourl.com/anon/2026-12-28-f21d746d-4bef-4ed5-a59c-d0fabace4e9d.jpg",icon:"🍌"},
+      {id:13,name:"Risol Sayur Jamur Kuping isi 3 - Cup Cup Delight",category:"Snack",price:10000,description:"Risol gurih dengan isian sayuran dan jamur kuping, cocok sebagai camilan.",image:"https://cdn.phototourl.com/anon/2026-12-28-fb20c5f9-8d23-473f-800d-504ac8f9d9e4.jpg",icon:"🥟"},
+      {id:14,name:"Puding Strawberry Cream - Cup Cup Delight",category:"Dessert",price:10000,description:"Puding lembut dengan topping buah strawberry dan cream.",image:"https://cdn.phototourl.com/anon/2026-12-28-c3567672-a537-41b5-958e-61a646b387ae.jpg",icon:"🍓"},
+      {id:15,name:"Puding Oreo Cream - Cup Cup Delight",category:"Dessert",price:12000,description:"Puding lembut dengan topping Oreo dan cream.",image:"https://cdn.phototourl.com/anon/2026-12-28-c3567672-a537-41b5-958e-61a646b387ae.jpg",icon:"🍮"},
+      {id:16,name:"Free Snack Special Promotion (Bolu Pandan) - Cup Cup Delight",category:"Snack",price:0,description:"Pilihan camilan spesial. Detail menu dan harga dapat disesuaikan.",image:"https://cdn.phototourl.com/anon/2026-12-28-21294b99-1741-4531-bea5-13a447a66117.jpg",icon:"🍱"},
+      {id:17,name:"Delivery Fee Wonosobo Area",category:"Makanan",price:15000,description:"Biaya pengiriman area Wonosobo.",image:"https://cdn.phototourl.com/anon/2026-12-29-dcf62607-2715-4e21-8549-3092a00e25d2.png",icon:"🍛"},
+      {id:18,name:"Free Delivery fee Wonosobo Area min Order 5 items",category:"Paket Makanan",price:0,description:"Gratis biaya pengiriman area Wonosobo untuk minimal pemesanan 5 item.",image:"https://cdn.phototourl.com/anon/2026-12-29-0080b35d-a40e-411f-a668-18e7fdbbf4f5.png",icon:"🍱"}
+    ];
 
-  // =========================
-  // ID 11–18 : SUBGROUP MAKANAN
-  // =========================
-  {
-    id:11,
-    name:"Green Tea Lemonade - Cup Cup Delight ",
-    category:"Minuman",
-    price:12000,
-    description:"Minuman segar perpaduan green tea dan lemonade dengan sensasi rasa menyegarkan.",
-    image:"https://cdn.phototourl.com/anon/2026-12-28-d5bdc540-4be2-47c2-868f-f1c320df0fca.jpg",
-    icon:"🍵"
-  },
-  {
-    id:12,
-    name:"Es Pisang Ijo - Cup Cup Delight ",
-    category:"Dessert",
-    price:15000,
-    description:"Hidangan khas dengan pisang berbalut adonan hijau, disajikan bersama saus manis dan pelengkap.",
-    image:"https://cdn.phototourl.com/anon/2026-12-28-f21d746d-4bef-4ed5-a59c-d0fabace4e9d.jpg",
-    icon:"🍌"
-  },
-  {
-    id:13,
-    name:"Risol Sayur Jamur Kuping isi 3 - Cup Cup Delight ",
-    category:"Snack",
-    price:10000,
-    description:"Risol gurih dengan isian sayuran dan jamur kuping, cocok sebagai camilan.",
-    image:"https://cdn.phototourl.com/anon/2026-12-28-fb20c5f9-8d23-473f-800d-504ac8f9d9e4.jpg",
-    icon:"🥟"
-  },
-  {
-    id:14,
-    name:"Puding Strawberry Cream - Cup Cup Delight ",
-    category:"Dessert",
-    price:10000,
-    description:"Puding lembut dengan topping buah strawberry dan cream.",
-    image:"https://cdn.phototourl.com/anon/2026-12-28-c3567672-a537-41b5-958e-61a646b387ae.jpg",
-    icon:"🍓"
-  },
-  {
-    id:15,
-    name:"Puding Oreo Cream - Cup Cup Delight ",
-    category:"Dessert",
-    price:12000,
-    description:"Puding lembut dengan topping Oreo dan cream.",
-    image:"https://cdn.phototourl.com/anon/2026-12-28-c3567672-a537-41b5-958e-61a646b387ae.jpg",
-    icon:"🍮"
-  },
-  {
-    id:16,
-    name:"Free Snack Special Promotion (Bolu Pandan) -Cup Cup Delight  ",
-    category:"Snack",
-    price:0,
-    description:"Pilihan camilan spesial . Detail menu dan harga dapat disesuaikan.",
-    image:"https://cdn.phototourl.com/anon/2026-12-28-21294b99-1741-4531-bea5-13a447a66117.jpg",
-    icon:"🍱"
-  },
-  {
-    id:17,
-    name:"Delivery Fee Wonosobo Area",
-    category:"Makanan",
-    price:15000,
-    description:"Menu makanan spesial PINOZ. Detail menu dan harga dapat disesuaikan.",
-    image:"https://cdn.phototourl.com/anon/2026-12-29-dcf62607-2715-4e21-8549-3092a00e25d2.png",
-    icon:"🍛"
-  },
-  {
-    id:18,
-    name:"Free Delivery fee Wonosobo Area min Order 5 items",
-    category:"Paket Makanan",
-    price:0,
-    description:"Paket makanan pilihan PINOZ untuk kebutuhan pelanggan.",
-    image:"https://cdn.phototourl.com/anon/2026-12-29-0080b35d-a40e-411f-a668-18e7fdbbf4f5.png",
-    icon:"🍱"
-  }
-];
-    
     let cart = [];
     let selectedProductId = null;
     let toastTimer = null;
     const $ = id => document.getElementById(id);
     const rupiah = value => new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(value);
 
+    function escapeHTML(value){
+      return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+    }
+    function shortDescription(text){return text.length>115?text.slice(0,112).trim()+"…":text;}
+    function normalizeWhatsAppNumber(raw){
+      let digits=String(raw||"").replace(/\D/g,"");
+      if(digits.startsWith("0"))digits="62"+digits.slice(1);
+      else if(digits.startsWith("8"))digits="62"+digits;
+      return /^62[0-9]{8,13}$/.test(digits)?digits:"";
+    }
+    function showToast(message){
+      $("toast").textContent=message;
+      $("toast").classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2400);
+    }
+
     function renderProducts(){
-      const list = $("product-list");
-      list.innerHTML = PRODUCTS.map(p => `
+      $("product-list").innerHTML=PRODUCTS.map(p=>`
         <article class="product">
           <div class="product-image">
-            ${p.image ? `<img src="${p.image}" alt="${escapeHTML(p.name)}" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Perbesar gambar ${escapeHTML(p.name)}" onclick="openProductZoom(${p.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductZoom(${p.id})}" onerror="this.hidden=true;this.parentElement.querySelector('.placeholder').hidden=false">` : ""}
-            <div class="placeholder" ${p.image ? "hidden" : ""}><b>${p.icon}</b><span>PINOZ • ${escapeHTML(p.category.toUpperCase())}</span></div>
+            ${p.image?`<img src="${p.image}" alt="${escapeHTML(p.name)}" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Perbesar gambar ${escapeHTML(p.name)}" onclick="openProductZoom(${p.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductZoom(${p.id})}" onerror="this.hidden=true;this.parentElement.querySelector('.placeholder').hidden=false">`:""}
+            <div class="placeholder" ${p.image?"hidden":""}><b>${p.icon}</b><span>RO STORE • ${escapeHTML(p.category.toUpperCase())}</span></div>
           </div>
           <div class="product-body">
             <span class="product-tag">${escapeHTML(p.category)}</span>
             <h3>${escapeHTML(p.name)}</h3>
             <div class="product-desc">${escapeHTML(shortDescription(p.description))}</div>
             <div class="product-bottom">
-              <span class="price">${p.price > 0 ? rupiah(p.price) : "Hubungi admin"}</span>
+              <span class="price">${p.price>0?rupiah(p.price):"Hubungi admin"}</span>
               <div class="product-actions">
                 <button class="detail-btn" type="button" data-detail="${p.id}">Detail</button>
                 <button class="add-btn" type="button" data-add="${p.id}">+ Keranjang</button>
@@ -455,7 +316,7 @@
 
     function openProductZoom(id){
       const product=PRODUCTS.find(p=>p.id===Number(id));
-      if(!product || !product.image){showToast("Gambar produk belum tersedia");return;}
+      if(!product||!product.image){showToast("Gambar produk belum tersedia");return;}
       $("zoom-image").src=product.image;
       $("zoom-image").alt=product.name;
       $("zoom-caption").textContent=product.name;
@@ -466,68 +327,81 @@
       $("product-zoom").classList.remove("open");
       $("zoom-image").src="";
     }
-    function shortDescription(text){return text.length > 115 ? text.slice(0,112).trim()+"…" : text;}
-    function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
-    // Normalisasi nomor telepon Indonesia untuk tautan WhatsApp.
-    function normalizeWhatsAppNumber(raw){
-      let digits=String(raw||"").replace(/\D/g,"");
-      if(digits.startsWith("0"))digits="62"+digits.slice(1);
-      else if(digits.startsWith("8"))digits="62"+digits;
-      return /^62[0-9]{8,13}$/.test(digits) ? digits : "";
-    }
 
-    function showToast(message){
-      $("toast").textContent=message;$("toast").classList.add("show");
-      clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2200);
-    }
     function addToCart(id){
-      const product=PRODUCTS.find(p=>p.id===Number(id));if(!product)return;
+      const product=PRODUCTS.find(p=>p.id===Number(id));
+      if(!product)return;
       const existing=cart.find(item=>item.id===product.id);
-      if(existing)existing.qty+=1;else cart.push({...product,qty:1});
-      renderCart();showToast(product.name+" ditambahkan ke keranjang");
+      if(existing)existing.qty+=1;
+      else cart.push({...product,qty:1});
+      renderCart();
+      showToast(product.name+" ditambahkan ke keranjang");
     }
     function changeQty(id,delta){
-      const item=cart.find(p=>p.id===Number(id));if(!item)return;
-      item.qty+=delta;if(item.qty<=0)cart=cart.filter(p=>p.id!==Number(id));
+      const item=cart.find(p=>p.id===Number(id));
+      if(!item)return;
+      item.qty+=delta;
+      if(item.qty<=0)cart=cart.filter(p=>p.id!==Number(id));
       renderCart();
     }
-    function removeItem(id){cart=cart.filter(p=>p.id!==Number(id));renderCart();showToast("Produk dihapus dari keranjang");}
-    function renderCart(){
-      const container=$("cart-items");
-      const count=cart.reduce((sum,item)=>sum+item.qty,0);
+    function removeItem(id){
+      cart=cart.filter(p=>p.id!==Number(id));
+      renderCart();
+      showToast("Produk dihapus dari keranjang");
+    }
+    function getTotals(){
       const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
       const discountRate=Number($("discount-select").value||0);
       const discountAmount=Math.round(total*discountRate/100);
-      const payableTotal=total-discountAmount;
+      return {total,discountRate,discountAmount,payableTotal:total-discountAmount};
+    }
+    function renderCart(){
+      const container=$("cart-items");
+      const count=cart.reduce((sum,item)=>sum+item.qty,0);
+      const totals=getTotals();
       $("cart-count").textContent=count;
-      $("cart-total").textContent=rupiah(total);
-      $("discount-amount").textContent="−"+rupiah(discountAmount);
-      $("payable-total").textContent=rupiah(payableTotal);
-      if(!cart.length){container.innerHTML='<div class="empty">Keranjang masih kosong. Silakan pilih produk terlebih dahulu.</div>';return;}
+      $("cart-total").textContent=rupiah(totals.total);
+      $("discount-amount").textContent="−"+rupiah(totals.discountAmount);
+      $("payable-total").textContent=rupiah(totals.payableTotal);
+      if(!cart.length){
+        container.innerHTML='<div class="empty">Keranjang masih kosong. Silakan pilih produk terlebih dahulu.</div>';
+        return;
+      }
       container.innerHTML=cart.map(item=>`
         <div class="cart-row">
           <div><strong>${escapeHTML(item.name)}</strong><small>${rupiah(item.price)} / produk</small><br><button class="remove" type="button" data-remove="${item.id}">Hapus produk</button></div>
           <div class="qty"><button type="button" aria-label="Kurangi jumlah" data-qty="${item.id}" data-delta="-1">−</button><b>${item.qty}</b><button type="button" aria-label="Tambah jumlah" data-qty="${item.id}" data-delta="1">+</button></div>
         </div>`).join("");
     }
+
     function openDetails(id){
-      const product=PRODUCTS.find(p=>p.id===Number(id));if(!product)return;
-      selectedProductId=product.id;$("modal-title").textContent=product.name;
+      const product=PRODUCTS.find(p=>p.id===Number(id));
+      if(!product)return;
+      selectedProductId=product.id;
+      $("modal-title").textContent=product.name;
       $("modal-description").textContent=product.description+" Harga: "+rupiah(product.price)+".";
-      $("detail-modal").classList.add("open");$("close-modal").focus();
+      $("detail-modal").classList.add("open");
+      $("close-modal").focus();
     }
-    function closeDetails(){$("detail-modal").classList.remove("open");selectedProductId=null;}
+    function closeDetails(){
+      $("detail-modal").classList.remove("open");
+      selectedProductId=null;
+    }
+
     $("product-list").addEventListener("click",event=>{
-      const add=event.target.closest("[data-add]");const detail=event.target.closest("[data-detail]");
-      if(add)addToCart(add.dataset.add);if(detail)openDetails(detail.dataset.detail);
+      const add=event.target.closest("[data-add]");
+      const detail=event.target.closest("[data-detail]");
+      if(add)addToCart(add.dataset.add);
+      if(detail)openDetails(detail.dataset.detail);
     });
     $("cart-items").addEventListener("click",event=>{
-      const qty=event.target.closest("[data-qty]");const remove=event.target.closest("[data-remove]");
-      if(qty)changeQty(qty.dataset.qty,Number(qty.dataset.delta));if(remove)removeItem(remove.dataset.remove);
+      const qty=event.target.closest("[data-qty]");
+      const remove=event.target.closest("[data-remove]");
+      if(qty)changeQty(qty.dataset.qty,Number(qty.dataset.delta));
+      if(remove)removeItem(remove.dataset.remove);
     });
     $("discount-select").addEventListener("change",renderCart);
     $("go-cart").addEventListener("click",()=>$("checkout").scrollIntoView({behavior:"smooth"}));
-
     $("zoom-close").addEventListener("click",closeProductZoom);
     $("product-zoom").addEventListener("click",event=>{if(event.target===$("product-zoom"))closeProductZoom();});
     $("close-modal").addEventListener("click",closeDetails);
@@ -535,77 +409,273 @@
     $("detail-modal").addEventListener("click",event=>{if(event.target===$("detail-modal"))closeDetails();});
     document.addEventListener("keydown",event=>{if(event.key==="Escape"){closeDetails();closeProductZoom();}});
 
-    function buildOrderMessage(){
+    // Format nomor invoice: RO-YYMMDDSSXXXXX
+    // YYMMDD = tanggal transaksi, SS = detik transaksi,
+    // XXXXX = lima digit terakhir nomor WhatsApp pelanggan.
+    function makeInvoiceNumber(){
+      const d=new Date();
+      const pad=n=>String(n).padStart(2,"0");
+      const dateCode=String(d.getFullYear()).slice(-2)
+        +pad(d.getMonth()+1)
+        +pad(d.getDate());
+      const secondCode=pad(d.getSeconds());
+      const customerDigits=String($("customer-phone").value||"").replace(/\\D/g,"");
+      const customerCode=customerDigits.slice(-5).padStart(5,"0");
+      return "RO-"+dateCode+secondCode+customerCode;
+    }
+
+    function createInvoicePDF(){
       if(!cart.length){
         alert("Keranjang masih kosong. Silakan pilih produk terlebih dahulu.");
         $("produk").scrollIntoView({behavior:"smooth"});
         return null;
       }
-      const value=id=>$(id).value.trim();
-      const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
-      const discountRate=Number($("discount-select").value||0);
-      const discountAmount=Math.round(total*discountRate/100);
-      const payableTotal=total-discountAmount;
-      const orderLines=cart.map(item=>`- ${item.name} x ${item.qty} | ${rupiah(item.price*item.qty)}`).join("\n");
+      if(!window.jspdf||!window.jspdf.jsPDF){
+        alert("Library PDF belum berhasil dimuat. Periksa koneksi internet lalu muat ulang halaman.");
+        return null;
+      }
+
+      const {jsPDF}=window.jspdf;
+      const doc=new jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
+      const val=id=>$(id).value.trim();
+      const totals=getTotals();
+      const invoiceNo=makeInvoiceNumber();
+      const date=new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"long",year:"numeric"});
+
+      // Header
+      doc.setFillColor(12,79,49);
+      doc.rect(0,0,210,42,"F");
+      doc.setTextColor(255,255,255);
+      doc.setFont("helvetica","bold");
+      doc.setFontSize(23);
+      doc.text("RO STORE",15,19);
+      doc.setFontSize(11);
+      doc.text("INVOICE PEMESANAN",15,29);
+      doc.setFont("helvetica","normal");
+      doc.setFontSize(9);
+      doc.text("Solusi kebutuhan harian Anda",15,36);
+      doc.setFont("helvetica","bold");
+      doc.setFontSize(9);
+      doc.text("No: "+invoiceNo,195,19,{align:"right"});
+      doc.setFont("helvetica","normal");
+      doc.text("Tanggal: "+date,195,27,{align:"right"});
+
+      // Data customer
+      let y=53;
+      doc.setTextColor(12,79,49);
+      doc.setFont("helvetica","bold");
+      doc.setFontSize(12);
+      doc.text("DATA CUSTOMER",15,y);
+      y+=9;
+      const customerRows=[
+        ["Nama",val("customer-name")],
+        ["WhatsApp",val("customer-phone")||"-"],
+        ["Alamat",val("street")],
+        ["RT/RW",val("rt")+"/"+val("rw")],
+        ["Desa/Kelurahan",val("kelurahan")],
+        ["Kecamatan",val("kecamatan")],
+        ["Kabupaten/Kota",val("kota")],
+        ["Kode Pos",val("kodepos")]
+      ];
+      doc.setFontSize(9);
+      customerRows.forEach(([label,value])=>{
+        doc.setTextColor(55,70,60);
+        doc.setFont("helvetica","bold");
+        doc.text(label,15,y);
+        doc.setFont("helvetica","normal");
+        const lines=doc.splitTextToSize(String(value||"-"),130);
+        doc.text(lines,55,y);
+        y+=Math.max(6,lines.length*4.5);
+      });
+
+      // Tabel produk
+      y+=5;
+      doc.setFont("helvetica","bold");
+      doc.setFontSize(12);
+      doc.setTextColor(12,79,49);
+      doc.text("DETAIL PESANAN",15,y);
+      y+=7;
+
+      function tableHeader(){
+        doc.setFillColor(22,116,71);
+        doc.rect(15,y,180,9,"F");
+        doc.setTextColor(255,255,255);
+        doc.setFont("helvetica","bold");
+        doc.setFontSize(8);
+        doc.text("PRODUK",18,y+6);
+        doc.text("QTY",130,y+6,{align:"center"});
+        doc.text("HARGA SATUAN",160,y+6,{align:"right"});
+        doc.text("JUMLAH",192,y+6,{align:"right"});
+        y+=14;
+      }
+      tableHeader();
+
+      cart.forEach(item=>{
+        const nameLines=doc.splitTextToSize(item.name,88);
+        const rowHeight=Math.max(9,nameLines.length*4.2+3);
+        if(y+rowHeight>258){
+          doc.addPage();
+          y=20;
+          tableHeader();
+        }
+        doc.setFont("helvetica","normal");
+        doc.setFontSize(8);
+        doc.setTextColor(45,55,48);
+        doc.text(nameLines,18,y);
+        doc.text(String(item.qty),130,y,{align:"center"});
+        doc.text(rupiah(item.price),160,y,{align:"right"});
+        doc.text(rupiah(item.price*item.qty),192,y,{align:"right"});
+        y+=rowHeight;
+        doc.setDrawColor(225,236,230);
+        doc.line(15,y-3,195,y-3);
+      });
+
+      // Ringkasan pembayaran
+      if(y+45>275){doc.addPage();y=25;}
+      y+=8;
+      doc.setFontSize(9);
+      doc.setTextColor(50,60,52);
+      doc.setFont("helvetica","normal");
+      doc.text("Total Pesanan",125,y);
+      doc.text(rupiah(totals.total),192,y,{align:"right"});
+      y+=7;
+      doc.text("Diskon ("+totals.discountRate+"%)",125,y);
+      doc.text("-"+rupiah(totals.discountAmount),192,y,{align:"right"});
+      y+=10;
+      doc.setFillColor(234,247,239);
+      doc.roundedRect(118,y-7,77,16,2,2,"F");
+      doc.setTextColor(12,79,49);
+      doc.setFont("helvetica","bold");
+      doc.setFontSize(10);
+      doc.text("TOTAL BAYAR",123,y+3);
+      doc.text(rupiah(totals.payableTotal),192,y+3,{align:"right"});
+
+      // Catatan
+      y+=24;
+      if(y>275){doc.addPage();y=25;}
+      doc.setTextColor(55,70,60);
+      doc.setFont("helvetica","bold");
+      doc.setFontSize(9);
+      doc.text("Catatan:",15,y);
+      y+=5;
+      doc.setFont("helvetica","normal");
+      const noteLines=doc.splitTextToSize(val("notes")||"-",175);
+      doc.text(noteLines,15,y);
+      y+=noteLines.length*4.5+10;
+      if(y>275){doc.addPage();y=25;}
+      doc.setTextColor(12,79,49);
+      doc.setFont("helvetica","bold");
+      doc.setFontSize(10);
+      doc.text("Terima kasih telah mempercayakan",105,y,{align:"center"});
+      doc.text("kebutuhan Anda kepada RO Store.",105,y+6,{align:"center"});
+
+      // Footer nomor halaman
+      const pageCount=doc.internal.getNumberOfPages();
+      for(let page=1;page<=pageCount;page++){
+        doc.setPage(page);
+        doc.setFont("helvetica","normal");
+        doc.setFontSize(8);
+        doc.setTextColor(120,130,120);
+        doc.text("RO Store | "+invoiceNo+" | Halaman "+page+"/"+pageCount,105,290,{align:"center"});
+      }
+
+      const filename=invoiceNo+".pdf";
+      const blob=doc.output("blob");
+      const file=new File([blob],filename,{type:"application/pdf"});
+      return {file,blob,filename,invoiceNo,totals};
+    }
+
+    function buildWhatsAppMessage(invoice){
+      const val=id=>$(id).value.trim();
+      const totals=invoice.totals;
+      const orderLines=cart.map(item=>
+        "- "+item.name+" x "+item.qty+" | "+rupiah(item.price*item.qty)
+      ).join("\n");
 
       return [
-        "*PESANAN KOS RUMAH OXYGEN*","",
+        "*INVOICE Rumah Oxygen*",
+        "No. Invoice        : "+invoice.invoiceNo,
+        "",
         "*DATA CUSTOMER*",
-        `Nama                   : ${value("customer-name")}`,
-        `No. WhatsApp       : ${value("customer-phone")||"-"}`,
-        `Alamat                  : ${value("street")}`,
-        `RT/RW                    : ${value("rt")}/${value("rw")}`,
-        `Kelurahan/Desa    : ${value("kelurahan")}`,
-        `Kecamatan           : ${value("kecamatan")}`,
-        `Kabupaten/Kota   : ${value("kota")}`,
-        `Kode Pos              : ${value("kodepos")}`,"",
-        "*DETAIL PESANAN*",orderLines,"",
-        `*TOTAL PESANAN : ${rupiah(total)}*`,
-        `Diskon               : ${discountRate}%`,
-        `Potongan Diskon: -${rupiah(discountAmount)}`,
-        `*TOTAL BAYAR      : ${rupiah(payableTotal)}*`,
-        `Catatan            : ${value("notes")||"-"}`,"",
-        "https://bit.ly/rumahoxygen Terimakasih 😊 Pembayaran Anda telah kami terima. Terima kasih telah mempercayakan tempat tinggal Anda kepada Kos Rumah Oxygen. Semoga selalu nyaman dan betah tinggal bersama kami. Salam hangat, Management Kos Rumah Oxygen 🌿."
+        "Nama            : "+val("customer-name"),
+        "No. WhatsApp    : "+(val("customer-phone")||"-"),
+        "Alamat          : "+val("street"),
+        "RT/RW           : "+val("rt")+"/"+val("rw"),
+        "Desa/Kelurahan  : "+val("kelurahan"),
+        "Kecamatan       : "+val("kecamatan"),
+        "Kabupaten/Kota  : "+val("kota"),
+        "Kode Pos        : "+val("kodepos"),
+        "",
+        "*DETAIL PESANAN*",
+        orderLines,
+        "",
+        "*TOTAL PESANAN  : "+rupiah(totals.total)+"*",
+        "Diskon          : "+totals.discountRate+"%",
+        "Potongan Diskon : -"+rupiah(totals.discountAmount),
+        "*TOTAL BAYAR    : "+rupiah(totals.payableTotal)+"*",
+        "Catatan         : "+(val("notes")||"-"),
+        "",
+        "Invoice PDF disiapkan. Terima kasih telah menggunakan layanan Rumahoxygen."
       ].join("\n");
     }
 
-    function normalizeWhatsAppNumber(raw){
-      let digits=String(raw||"").replace(/\D/g,"");
-      if(digits.startsWith("0"))digits="62"+digits.slice(1);
-      else if(digits.startsWith("8"))digits="62"+digits;
-      return /^62[0-9]{8,13}$/.test(digits) ? digits : "";
-    }
-
-    function openWhatsAppChat(number,message){
-      const url="https://wa.me/"+number+"?text="+encodeURIComponent(message);
-      window.open(url,"_blank");
-    }
-
-    $("order-form").addEventListener("submit",event=>{
-      event.preventDefault();
-      if(!/^[0-9]{9,15}$/.test(ADMIN_WA)){
-        alert("Nomor WhatsApp admin belum benar. Periksa variabel ADMIN_WA.");
+    async function sendInvoice(destination){
+      const form=$("order-form");
+      if(!form.reportValidity())return;
+      if(!cart.length){
+        alert("Keranjang masih kosong. Silakan pilih produk terlebih dahulu.");
+        $("produk").scrollIntoView({behavior:"smooth"});
         return;
       }
-      const message=buildOrderMessage();
-      if(message===null)return;
-      openWhatsAppChat(ADMIN_WA,message);
-    });
 
-    $("send-customer-wa").addEventListener("click",()=>{
-      const customerPhone=normalizeWhatsAppNumber($("customer-phone").value);
-      if(!customerPhone){
+      // Tentukan penerima berdasarkan tombol yang ditekan.
+      const target = destination === "customer"
+        ? normalizeWhatsAppNumber($("customer-phone").value)
+        : ADMIN_WA;
+      if(destination === "customer" && !target){
         alert("Masukkan nomor WhatsApp pelanggan yang valid, contoh 081234567890.");
         $("customer-phone").focus();
         return;
       }
-      const message=buildOrderMessage();
-      if(message===null)return;
-      openWhatsAppChat(customerPhone,message);
+      if(!/^[0-9]{9,15}$/.test(target)){
+        alert("Nomor WhatsApp tujuan belum benar. Periksa nomor admin atau pelanggan.");
+        return;
+      }
+
+      const invoice=createInvoicePDF();
+      if(!invoice)return;
+      const message=buildWhatsAppMessage(invoice);
+
+      // Unduh invoice PDF. Chat WhatsApp dibuka langsung ke nomor tujuan,
+      // bukan ke halaman pemilihan kontak/share sheet.
+      const objectURL=URL.createObjectURL(invoice.blob);
+      const link=document.createElement("a");
+      link.href=objectURL;
+      link.download=invoice.filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(()=>URL.revokeObjectURL(objectURL),60000);
+
+      const whatsappURL="https://wa.me/"+target+"?text="+encodeURIComponent(message);
+      const newWindow=window.open(whatsappURL,"_blank");
+      if(!newWindow)window.location.href=whatsappURL;
+
+      const recipient=destination === "customer" ? "pelanggan" : "admin";
+      alert("Chat WhatsApp "+recipient+" sudah diarahkan ke nomor "+target+". Invoice PDF telah diunduh; lampirkan PDF tersebut di chat, lalu tekan Kirim.");
+    }
+
+    $("order-form").addEventListener("submit",event=>{
+      event.preventDefault();
+      sendInvoice("admin");
+    });
+    $("send-customer-wa").addEventListener("click",()=>{
+      sendInvoice("customer");
     });
 
     $("year").textContent=new Date().getFullYear();
-    renderProducts();renderCart();
+    renderProducts();
+    renderCart();
   </script>
 </body>
 </html>
