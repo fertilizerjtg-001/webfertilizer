@@ -211,6 +211,7 @@
               <div class="field"><label for="kota">Kabupaten / Kota *</label><input id="kota" required></div>
               <div class="field"><label for="kodepos">Kode Pos *</label><input id="kodepos" inputmode="numeric" required placeholder="5 digit"></div>
               <div class="field full"><label for="customer-phone">Nomor WhatsApp pelanggan (opsional)</label><input id="customer-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Contoh: 081234567890"><div class="hint">Nomor ini menjadi tujuan jika memakai tombol kirim ke pelanggan.</div></div>
+              <div class="field full"><label for="payment-method">Metode pembayaran *</label><select id="payment-method" name="paymentMethod" class="discount-select" required><option value="">Pilih metode pembayaran</option><option value="Transfer Bank">Transfer Bank</option><option value="QRIS">QRIS</option><option value="E-Wallet">E-Wallet</option><option value="Cash / Tunai">Cash / Tunai</option><option value="COD (Bayar di Tempat)">COD (Bayar di Tempat)</option></select></div>
               <div class="field full"><label for="notes">Catatan pemesanan (opsional)</label><textarea id="notes" placeholder="Patokan alamat atau catatan lainnya"></textarea></div>
             </div>
             <div class="send-actions">
@@ -439,6 +440,7 @@
       const doc=new jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
       const val=id=>$(id).value.trim();
       const totals=getTotals();
+      const paymentMethod=val("payment-method")||"-";
       const invoiceNo=makeInvoiceNumber();
       const date=new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"long",year:"numeric"});
 
@@ -470,6 +472,7 @@
       const customerRows=[
         ["Nama",val("customer-name")],
         ["WhatsApp",val("customer-phone")||"-"],
+        ["Metode Pembayaran",paymentMethod],
         ["Alamat",val("street")],
         ["RT/RW",val("rt")+"/"+val("rw")],
         ["Desa/Kelurahan",val("kelurahan")],
@@ -582,7 +585,7 @@
       const filename=invoiceNo+".pdf";
       const blob=doc.output("blob");
       const file=new File([blob],filename,{type:"application/pdf"});
-      return {file,blob,filename,invoiceNo,totals};
+      return {file,blob,filename,invoiceNo,totals,paymentMethod};
     }
 
     function buildWhatsAppMessage(invoice){
@@ -594,26 +597,27 @@
 
       return [
         "*INVOICE RumahOxygen*",
-        "No. Invoice      : "+invoice.invoiceNo,
+        "No. Invoice          : "+invoice.invoiceNo,
         "",
         "*DATA CUSTOMER*",
-        "Nama             : "+val("customer-name"),
-        "No. WhatsApp     : "+(val("customer-phone")||"-"),
-        "Alamat           : "+val("street"),
-        "RT/RW            : "+val("rt")+"/"+val("rw"),
-        "Desa/Kelurahan   : "+val("kelurahan"),
-        "Kecamatan        : "+val("kecamatan"),
-        "Kabupaten/Kota   : "+val("kota"),
-        "Kode Pos         : "+val("kodepos"),
+        "Nama                 : "+val("customer-name"),
+        "No. WhatsApp         : "+(val("customer-phone")||"-"),
+        "Metode Pembayaran    : "+invoice.paymentMethod,
+        "Alamat               : "+val("street"),
+        "RT/RW                : "+val("rt")+"/"+val("rw"),
+        "Desa/Kelurahan       : "+val("kelurahan"),
+        "Kecamatan            : "+val("kecamatan"),
+        "Kabupaten/Kota       : "+val("kota"),
+        "Kode Pos             : "+val("kodepos"),
         "",
         "*DETAIL PESANAN*",
         orderLines,
         "",
-        "*TOTAL PESANAN   : "+rupiah(totals.total)+"*",
-        "Diskon           : "+totals.discountRate+"%",
-        "Potongan Diskon  : -"+rupiah(totals.discountAmount),
-        "*TOTAL BAYAR     : "+rupiah(totals.payableTotal)+"*",
-        "Catatan          : "+(val("notes")||"-"),
+        "*TOTAL PESANAN       : "+rupiah(totals.total)+"*",
+        "Diskon               : "+totals.discountRate+"%",
+        "Potongan Diskon      : -"+rupiah(totals.discountAmount),
+        "*TOTAL BAYAR         : "+rupiah(totals.payableTotal)+"*",
+        "Catatan              : "+(val("notes")||"-"),
         "",
         "Invoice PDF disiapkan. Terima kasih telah menggunakan layanan RumahOxygen."
       ].join("\n");
