@@ -20,7 +20,7 @@
       --shadow: 0 12px 32px rgba(18, 65, 42, 0.09);
     }
 
-    - {
+    {
       box-sizing: border-box;
     }
 
