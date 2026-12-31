@@ -2072,7 +2072,7 @@
         .join("\n");
 
       return [
-        "*INVOICE RO STORE*",
+        "*INVOICE Rumah Oxygen*",
         "No. Invoice       : " + invoice.invoiceNo,
         "",
         "*DATA CUSTOMER*",
@@ -2095,7 +2095,7 @@
         "*TOTAL BAYAR      : " + rupiah(t.payableTotal) + "*",
         "Catatan           : " + (val("notes") || "-"),
         "",
-        "Invoice PDF disiapkan. Terima kasih telah menggunakan layanan RO Store."
+        "Invoice PDF disiapkan. Terima kasih telah menggunakan layanan Rumah Oxygen."
       ].join("\n");
     }
 
